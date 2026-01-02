@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  color: #333;
+}
+
+/* ========== COMMON LAYOUT ========== */
+.hero,
+.sorry {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+/* ========== HERO PAGE ========== */
+.hero h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: clamp(16px, 4vw, 18px);
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+/* Button */
+button {
+  margin-top: 28px;
+  padding: 14px 34px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  background: #e63946;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #d62828;
+  transform: scale(1.05);
+}
+
+/* ========== SORRY PAGE ========== */
+.sorry {
+  gap: 24px;
+  animation: fadeIn 0.8s ease;
+}
+
+/* Sticker */
+.sticker {
+  width: min(320px, 70vw);
+  animation: float 2.5s ease-in-out infinite;
+}
+
+/* Title */
+.sorry h2 {
+  font-size: clamp(26px, 5vw, 36px);
+}
+
+/* Letter */
+.letter {
+  max-width: 640px;
+  font-size: clamp(16px, 4vw, 18px);
+  line-height: 1.8;
+  padding: 0 10px;
+}
+
+/* Heart */
+.heart {
+  font-size: 42px;
+  animation: beat 1.2s infinite;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* ========== TABLET (<= 900px) ========== */
+@media (max-width: 900px) {
+  .letter {
+    max-width: 520px;
+  }
+
+  .sticker {
+    width: min(280px, 75vw);
+  }
+}
+
+/* ========== MOBILE (<= 480px) ========== */
+@media (max-width: 480px) {
+  .hero,
+  .sorry {
+    justify-content: flex-start;
+    padding-top: 60px;
+  }
+
+  button {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .sticker {
+    width: 85vw;
+  }
+
+  .letter {
+    font-size: 16px;
+  }
+}
